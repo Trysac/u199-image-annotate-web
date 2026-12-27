@@ -7,6 +7,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- README states that there is no user interface or demo and shows how a front end drives the core.
+
 ### Added
 
 - Add image annotation core with clamping, undo/redo, hit testing, view transforms, and COCO/YOLO import/export.

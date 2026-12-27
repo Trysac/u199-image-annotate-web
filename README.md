@@ -4,6 +4,19 @@
 
 Browser and Node.js core library for image annotation. Provides bounding boxes, polygons, and point shapes with automatic coordinate clamping, full undo/redo history, spatial hit testing, viewport coordinate transforms, and standard COCO and YOLO export/import formats.
 
+**This package has no user interface and no demo page:** it draws nothing and handles no DOM events. Your canvas or SVG front end turns pointer positions into image coordinates and calls the core:
+
+```javascript
+import { createAnnotator, viewToImage } from "@trysac/image-annotate-web";
+
+const view = { zoom: 0.5, panX: 10, panY: 20 };
+const annotator = createAnnotator({ width: 800, height: 600, labels: ["dog"] });
+const from = viewToImage({ x: 35, y: 45 }, view); // pointerdown position on the canvas
+const to = viewToImage({ x: 135, y: 120 }, view); // pointerup position
+annotator.add({ kind: "box", x: from.x, y: from.y, w: to.x - from.x, h: to.y - from.y, label: "dog" });
+console.log(annotator.shapes());
+```
+
 ## The Problem
 
 Labelling a few hundred images for a vision model does not justify deploying a heavy labelling platform, yet hand-rolled canvas tools often get coordinate math, undo stacks, and export formats subtly wrong, which silently corrupts training data. This library provides a tested, framework-free annotation engine for any canvas or SVG front end.
